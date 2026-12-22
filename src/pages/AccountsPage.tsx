@@ -56,6 +56,7 @@ export const AccountsPage: React.FC = () => {
   const isGmail =
     (watchedHost && watchedHost.includes('gmail')) ||
     (watchedFromEmail && watchedFromEmail.includes('@gmail.com'));
+  const isSes = !!watchedHost && watchedHost.includes('amazonses.com');
 
   const fetchAccounts = async () => {
     setLoading(true);
@@ -144,7 +145,7 @@ export const AccountsPage: React.FC = () => {
     }
   };
 
-  const applyPreset = (preset: 'qq' | '163' | 'gmail' | 'aliyun' | 'tencent_ex') => {
+  const applyPreset = (preset: 'qq' | '163' | 'gmail' | 'aliyun' | 'tencent_ex' | 'aws_ses') => {
     const presets: Record<string, Partial<Account>> = {
       qq: {
         host: 'smtp.qq.com',
@@ -195,6 +196,16 @@ export const AccountsPage: React.FC = () => {
         imap_port: 993,
         imap_use_ssl: true,
         enable_inbound: true,
+      },
+      aws_ses: {
+        host: 'email-smtp.us-east-1.amazonaws.com',
+        port: 587,
+        use_ssl: false,
+        name: 'AWS SES (us-east-1)',
+        imap_host: '',
+        imap_port: 993,
+        imap_use_ssl: true,
+        enable_inbound: false,
       },
     };
     form.setFieldsValue(presets[preset]);
@@ -417,9 +428,28 @@ export const AccountsPage: React.FC = () => {
               <Button size="small" onClick={() => applyPreset('tencent_ex')}>腾讯企业邮 (465/993)</Button>
               <Button size="small" onClick={() => applyPreset('aliyun')}>阿里企业邮 (465/993)</Button>
               <Button size="small" onClick={() => applyPreset('gmail')}>Gmail (587/993)</Button>
+              <Button size="small" onClick={() => applyPreset('aws_ses')}>AWS SES (587/仅发信)</Button>
             </Space>
           }
         />
+
+        {isSes && (
+          <Alert
+            type="warning"
+            showIcon
+            style={{ marginBottom: 16 }}
+            message="AWS SES 配置须知 (仅发信)"
+            description={
+              <div style={{ fontSize: 13, lineHeight: 1.7 }}>
+                <div>1. <strong>登录账号填 SES SMTP Username</strong>，不是邮箱地址；密码填创建 SMTP 凭证时生成的 <strong>SMTP Password</strong>。</div>
+                <div>2. 端口 <code>587</code> 时关闭 SSL（STARTTLS），端口 <code>465</code> 时开启 SSL。</div>
+                <div>3. SES 不提供 IMAP 收件箱，<strong>请保持“开启此账号收信功能”关闭</strong>；收信请另配 Gmail / 企业邮 IMAP。</div>
+                <div>4. From 地址必须属于已在 SES 验证的域名，且账号需处于生产模式才能向任意收件人发信。</div>
+                <div>5. SMTP 凭证在 AWS 控制台 <strong>SES → SMTP settings → Create SMTP credentials</strong> 生成。</div>
+              </div>
+            }
+          />
+        )}
 
         {isGmail && (
           <Alert

@@ -718,7 +718,7 @@
   <section class="hero">
     <div class="badge-pill">
       <span class="pulse-dot"></span>
-      <span id="version-pill">MailHub v1.0.4 · 全新支持重要邮件星标标记与快捷筛选</span>
+      <span id="version-pill">MailHub v1.0.5 · 新增 AWS SES 发信快捷预设与配置指南</span>
     </div>
 
     <h1>纯本地安全运行<br>多邮箱智能分摊群发客户端</h1>
@@ -1019,7 +1019,7 @@
         <span>+</span>
       </div>
       <div class="faq-answer">
-        支持所有标准 SMTP 和 IMAP 协议的邮箱！包括但不限于：Gmail（支持官方 OAuth 2.0 一键授权）、QQ 邮箱、网易 163/126 邮箱、腾讯企业邮、阿里企业邮、Outlook / Office 365 以及各类自建域名企业邮局。
+        支持所有标准 SMTP 和 IMAP 协议的邮箱！包括但不限于：Gmail（支持官方 OAuth 2.0 一键授权）、QQ 邮箱、网易 163/126 邮箱、腾讯企业邮、阿里企业邮、AWS SES（SMTP 发信）、Outlook / Office 365 以及各类自建域名企业邮局。
       </div>
     </div>
   </section>
@@ -1070,8 +1070,8 @@
         })
         .then(data => {
           if (!data || !data.assets) return;
-          const tag = data.tag_name || 'v1.0.4';
-          versionPill.innerText = `MailHub ${tag} 现已发布 · 全新支持重要邮件星标标记与快捷筛选`;
+          const tag = data.tag_name || 'v1.0.5';
+          versionPill.innerText = `MailHub ${tag} 现已发布 · 新增 AWS SES 发信快捷预设与配置指南`;
 
           let winExeAsset = null;
           let macArmDmgAsset = null;
